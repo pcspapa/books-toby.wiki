@@ -4,11 +4,6 @@
 * UserServiceImpl
 * UserServiceTx
 
-### 6.3.2 다이내믹 프록시
-* UserService
-* UserServiceImpl
-* UserServiceTx
-
 ### 6.3.3 다이내믹 프록시를 이용한 트랜잭션 부가기능
 * UserService
 * UserServiceImpl
