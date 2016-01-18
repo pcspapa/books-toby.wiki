@@ -44,3 +44,15 @@ DI를 이용한 코드를 테스트해보면 일단 정상적으로 동작하는
 * ServiceLocatorFactoryBean
 * Provider<T>
 
+### 1.3.2 스코프
+
+**스코프의 종류**
+
+스프링은 싱글톤, 프로토타입 외에 요청(request), 세션(session), 글로벌세션(globalSession), 애플리케이션(application) 네 가지 스코프를 기본적으로 제공한다.
+
+**스코프빈의 사용 방법**
+
+스코프 빈(요청, 세션, 글로벌세션)은 프로토타입 빈과 마찬가지고 Provier나 ObjectFactory 같은 DL 방식으로 사용해야 한다. 스프링이 제공하는 특별한 DI 방법을 이용하면 DI처럼 사용할 수 있다.(프록시의 도움)
+
+* @Scope("session") 과 @Autowired Provier<T>
+* @Scope(value="session", proxyMode=ScopedProxyMode.TARGET_CLASS) 과 @Autowired T
