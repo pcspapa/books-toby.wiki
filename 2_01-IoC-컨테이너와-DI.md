@@ -56,3 +56,46 @@ DI를 이용한 코드를 테스트해보면 일단 정상적으로 동작하는
 
 * @Scope("session") 과 @Autowired Provier<T>
 * @Scope(value="session", proxyMode=ScopedProxyMode.TARGET_CLASS) 과 @Autowired T
+
+## 1.4 기타 빈 설정 메타정보
+
+### 1.4.1 빈 이름
+
+**XML 설정에서의 빈 식별자와 별칭**
+
+* id
+* name
+
+**애노테이션에서의 빈 이름**
+
+* @Component public class UserService
+* @Bean public UserDao userDao()
+* @Component("myuserService") public class UserService
+* @Component @Named("myUserService") public class UserService
+* @Bean(name="myUserDao") public UserDao userDao()
+* @Bean(name={"myUserDao", "userDao"}) public UserDao userDao()
+
+### 1.4.2 빈 생명주기 메소드
+
+**초기화 메소드**
+
+* InitializingBean
+* init-method
+* @PostConstruct
+* @Bean(init-method)
+
+**제거 메소드**
+
+* DisposableBean
+* destroy-method
+* @PreDestroy
+* @Bean(destroyMethod)
+
+### 1.4.3 팩토리 빈과 팩토리 메소드
+
+* FactoryBean 인터페이스
+* 스태틱 팩토리 메소드
+* 인스턴스 팩토리 메소드
+* @Bean 메소드
+
+
